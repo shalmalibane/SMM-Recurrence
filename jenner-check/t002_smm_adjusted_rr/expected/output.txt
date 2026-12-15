@@ -1,0 +1,524 @@
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     1
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                            Item                       Value
+                                            ------------------  ------------
+                                            Data Set            SSB.ALL_VARS
+                                            Distribution             Poisson
+                                            Link Function                Log
+                                            Dependent Variable           smm
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                Class Level Information    
+
+                                            Class         Levels  Values   
+                                            ----------  --------  ---------
+                                            mrace5c            5  1 2 3 4 5
+                                            delpayer3c         3  1 2 3    
+                                            meduc4c            4  1 2 3 4  
+                                            mage_cat           4  1 2 3 4  
+
+                                  Analysis Of Maximum Likelihood Parameter Estimates                                
+
+                                                             Wald 95% Confidence Limits
+   Parameter                   DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+   ----------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+   Intercept                    1   -3.5354          1.3157       -6.1141       -0.9568             7.22      0.0072
+   firstsmm                     1    1.2219          0.5455        0.1527        2.2911             5.02      0.0251
+   mrace5c     1                1    0.6147          0.6466       -0.6526        1.8820             0.90      0.3418
+   mrace5c     2                1   -0.7991          0.7935       -2.3542        0.7561             1.01      0.3139
+   mrace5c     3                1    0.0028          0.7088       -1.3864        1.3919             0.00      0.9969
+   mrace5c     4                1   -0.5685          0.7591       -2.0562        0.9193             0.56      0.4539
+   mrace5c     5                0    0.0000          0.0000        0.0000        0.0000                .           .
+   delpayer3c  1                1    0.6186          0.5791       -0.5164        1.7537             1.14      0.2854
+   delpayer3c  2                1    0.8029          0.5558       -0.2864        1.8922             2.09      0.1486
+   delpayer3c  3                0    0.0000          0.0000        0.0000        0.0000                .           .
+   meduc4c     1                1   -0.6406          0.6426       -1.9002        0.6190             0.99      0.3188
+   meduc4c     2                1    0.0171          0.6349       -1.2273        1.2615             0.00      0.9785
+   meduc4c     3                1    0.1369          0.5698       -0.9800        1.2537             0.06      0.8102
+   meduc4c     4                0    0.0000          0.0000        0.0000        0.0000                .           .
+   mage_cat    1                1    2.3891          1.0842        0.2642        4.5141             4.86      0.0276
+   mage_cat    2                1    0.8462          1.1151       -1.3393        3.0318             0.58      0.4479
+   mage_cat    3                1    0.7059          1.1610       -1.5697        2.9814             0.37      0.5432
+   mage_cat    4                0    0.0000          0.0000        0.0000        0.0000                .           .
+   prehyp                       1    0.8103          0.7604       -0.6801        2.3006             1.14      0.2866
+   predia                       1   -1.1157          1.1670       -3.4030        1.1715             0.91      0.3390
+   Scale                        0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        84   40.9291    0.4873
+                                 Scaled Deviance                 84   40.9291    0.4873
+                                 Pearson Chi-Square              84   46.4162    0.5526
+                                 Scaled Pearson X2               84   46.4162    0.5526
+                                 Log Likelihood                      -46.4645          
+                                 Full Log Likelihood                 -46.4645          
+                                 AIC (smaller is better)             124.9291          
+                                 AICC (smaller is better)            131.4833          
+                                 BIC (smaller is better)             166.6118          
+
+                                                                 Contrast Estimate Results                                                                 
+
+                                        Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                    Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+-----------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM at First Birth              3.3935      1.1650      9.8854           1.2219          0.5455      0.05       0.1527       2.2911        5.02      0.0251
+Exp(SMM at First Birth)                                                  3.3935          1.8512      0.05       1.1650       9.8854                        
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     2
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                            Item                       Value
+                                            ------------------  ------------
+                                            Data Set            SSB.ALL_VARS
+                                            Distribution             Poisson
+                                            Link Function                Log
+                                            Dependent Variable    smmnotrans
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                Class Level Information    
+
+                                            Class         Levels  Values   
+                                            ----------  --------  ---------
+                                            mrace5c            5  1 2 3 4 5
+                                            delpayer3c         3  1 2 3    
+                                            meduc4c            4  1 2 3 4  
+                                            mage_cat           4  1 2 3 4  
+
+                                  Analysis Of Maximum Likelihood Parameter Estimates                                   
+
+                                                                Wald 95% Confidence Limits
+Parameter                         DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+----------------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+Intercept                          1   -1.5231          0.7374       -2.9685       -0.0777             4.27      0.0389
+first_smmnotrans                   1    0.1461          0.5805       -0.9915        1.2838             0.06      0.8012
+mrace5c           1                1   -0.3997          0.6433       -1.6606        0.8611             0.39      0.5344
+mrace5c           2                1    0.1288          0.5736       -0.9955        1.2530             0.05      0.8224
+mrace5c           3                1    0.1445          0.5403       -0.9145        1.2036             0.07      0.7891
+mrace5c           4                1    0.1963          0.5786       -0.9378        1.3304             0.12      0.7344
+mrace5c           5                0    0.0000          0.0000        0.0000        0.0000                .           .
+delpayer3c        1                1   -0.3842          0.5695       -1.5003        0.7320             0.46      0.4999
+delpayer3c        2                1    0.1730          0.4435       -0.6963        1.0423             0.15      0.6966
+delpayer3c        3                0    0.0000          0.0000        0.0000        0.0000                .           .
+meduc4c           1                1   -0.5243          0.6030       -1.7061        0.6575             0.76      0.3846
+meduc4c           2                1    0.1535          0.4840       -0.7951        1.1022             0.10      0.7511
+meduc4c           3                1    0.2348          0.5009       -0.7470        1.2165             0.22      0.6393
+meduc4c           4                0    0.0000          0.0000        0.0000        0.0000                .           .
+mage_cat          1                1    0.1221          0.6178       -1.0887        1.3330             0.04      0.8433
+mage_cat          2                1    0.3588          0.5986       -0.8146        1.5321             0.36      0.5490
+mage_cat          3                1    0.2964          0.5976       -0.8748        1.4676             0.25      0.6198
+mage_cat          4                0    0.0000          0.0000        0.0000        0.0000                .           .
+prehyp                             1    0.3456          0.6444       -0.9174        1.6086             0.29      0.5917
+predia                             1    1.4704          0.5936        0.3070        2.6338             6.14      0.0132
+Scale                              0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        84   60.0077    0.7144
+                                 Scaled Deviance                 84   60.0077    0.7144
+                                 Pearson Chi-Square              84   60.6735    0.7223
+                                 Scaled Pearson X2               84   60.6735    0.7223
+                                 Log Likelihood                      -66.0038          
+                                 Full Log Likelihood                 -66.0038          
+                                 AIC (smaller is better)             164.0077          
+                                 AICC (smaller is better)            170.5619          
+                                 BIC (smaller is better)             205.6904          
+
+                                                                         Contrast Estimate Results                                                                          
+
+                                                         Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                                     Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+----------------------------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM at First Birth - no transfusion              1.1574      0.3710      3.6103           0.1461          0.5805      0.05      -0.9915       1.2838        0.06      0.8012
+Exp(SMM at First Birth - no transfusion)                                                  1.1574          0.6718      0.05       0.3710       3.6103                        
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     3
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                            Item                       Value
+                                            ------------------  ------------
+                                            Data Set            SSB.ALL_VARS
+                                            Distribution             Poisson
+                                            Link Function                Log
+                                            Dependent Variable           smm
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                Class Level Information    
+
+                                            Class         Levels  Values   
+                                            ----------  --------  ---------
+                                            mrace5c            5  1 2 3 4 5
+                                            delpayer3c         3  1 2 3    
+                                            meduc4c            4  1 2 3 4  
+                                            mage_cat           4  1 2 3 4  
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                                   
+
+                                                                 Wald 95% Confidence Limits
+Parameter                          DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+-----------------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+Intercept                           1   -3.2582          1.2353       -5.6794       -0.8370             6.96      0.0084
+first_transfusion                   1    0.1748          0.8269       -1.4459        1.7956             0.04      0.8326
+mrace5c            1                1    1.0191          0.5858       -0.1290        2.1673             3.03      0.0819
+mrace5c            2                1   -0.3186          0.7501       -1.7887        1.1515             0.18      0.6710
+mrace5c            3                1   -0.0614          0.6995       -1.4324        1.3096             0.01      0.9301
+mrace5c            4                1   -0.1758          0.7165       -1.5802        1.2285             0.06      0.8062
+mrace5c            5                0    0.0000          0.0000        0.0000        0.0000                .           .
+delpayer3c         1                1    0.5823          0.7510       -0.8896        2.0541             0.60      0.4381
+delpayer3c         2                1    0.6640          0.5365       -0.3875        1.7155             1.53      0.2158
+delpayer3c         3                0    0.0000          0.0000        0.0000        0.0000                .           .
+meduc4c            1                1   -0.5620          0.6419       -1.8201        0.6961             0.77      0.3813
+meduc4c            2                1   -0.1216          0.6141       -1.3252        1.0820             0.04      0.8430
+meduc4c            3                1    0.1249          0.5574       -0.9676        1.2175             0.05      0.8227
+meduc4c            4                0    0.0000          0.0000        0.0000        0.0000                .           .
+mage_cat           1                1    2.2013          1.0426        0.1577        4.2448             4.46      0.0348
+mage_cat           2                1    0.8424          1.1003       -1.3141        2.9990             0.59      0.4439
+mage_cat           3                1    0.6777          1.1310       -1.5389        2.8944             0.36      0.5490
+mage_cat           4                0    0.0000          0.0000        0.0000        0.0000                .           .
+prehyp                              1    0.4358          0.7639       -1.0614        1.9330             0.33      0.5683
+predia                              1   -1.0300          1.2034       -3.3885        1.3286             0.73      0.3920
+Scale                               0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        84   46.0105    0.5477
+                                 Scaled Deviance                 84   46.0105    0.5477
+                                 Pearson Chi-Square              84   48.9858    0.5832
+                                 Scaled Pearson X2               84   48.9858    0.5832
+                                 Log Likelihood                      -49.0052          
+                                 Full Log Likelihood                 -49.0052          
+                                 AIC (smaller is better)             130.0105          
+                                 AICC (smaller is better)            136.5647          
+                                 BIC (smaller is better)             171.6932          
+
+                                                                             Contrast Estimate Results                                                                             
+
+                                                                Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                                            Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+-----------------------------------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM Indicator at First Birth - transfusion              1.1911      0.2355      6.0229           0.1748          0.8269      0.05      -1.4459       1.7956        0.04      0.8326
+Exp(SMM Indicator at First Birth - transfusion)                                                  1.1911          0.9849      0.05       0.2355       6.0229                        
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     4
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                            Item                       Value
+                                            ------------------  ------------
+                                            Data Set            SSB.ALL_VARS
+                                            Distribution             Poisson
+                                            Link Function                Log
+                                            Dependent Variable           smm
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                Class Level Information    
+
+                                            Class         Levels  Values   
+                                            ----------  --------  ---------
+                                            mrace5c            5  1 2 3 4 5
+                                            delpayer3c         3  1 2 3    
+                                            meduc4c            4  1 2 3 4  
+                                            mage_cat           4  1 2 3 4  
+
+                                  Analysis Of Maximum Likelihood Parameter Estimates                                
+
+                                                             Wald 95% Confidence Limits
+   Parameter                   DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+   ----------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+   Intercept                    1   -4.2461          1.4117       -7.0129       -1.4793             9.05      0.0026
+   first_dic                    1    1.6928          0.6648        0.3899        2.9957             6.48      0.0109
+   mrace5c     1                1    1.4437          0.6396        0.1901        2.6973             5.09      0.0240
+   mrace5c     2                1    0.2173          0.7967       -1.3441        1.7788             0.07      0.7850
+   mrace5c     3                1   -0.1668          0.7077       -1.5539        1.2203             0.06      0.8136
+   mrace5c     4                1   -0.0184          0.7101       -1.4102        1.3735             0.00      0.9794
+   mrace5c     5                0    0.0000          0.0000        0.0000        0.0000                .           .
+   delpayer3c  1                1    1.1127          0.6145       -0.0917        2.3171             3.28      0.0702
+   delpayer3c  2                1    1.1431          0.6040       -0.0408        2.3269             3.58      0.0584
+   delpayer3c  3                0    0.0000          0.0000        0.0000        0.0000                .           .
+   meduc4c     1                1   -0.3290          0.6039       -1.5126        0.8546             0.30      0.5859
+   meduc4c     2                1   -0.0003          0.6238       -1.2230        1.2224             0.00      0.9996
+   meduc4c     3                1    0.2748          0.5533       -0.8096        1.3592             0.25      0.6194
+   meduc4c     4                0    0.0000          0.0000        0.0000        0.0000                .           .
+   mage_cat    1                1    2.3963          1.0748        0.2896        4.5029             4.97      0.0258
+   mage_cat    2                1    0.8164          1.1208       -1.3803        3.0131             0.53      0.4664
+   mage_cat    3                1    0.7337          1.1453       -1.5110        2.9785             0.41      0.5217
+   mage_cat    4                0    0.0000          0.0000        0.0000        0.0000                .           .
+   prehyp                       1    0.0278          0.7438       -1.4300        1.4856             0.00      0.9702
+   predia                       1   -1.1331          1.1482       -3.3834        1.1173             0.97      0.3237
+   Scale                        0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        84   40.2780    0.4795
+                                 Scaled Deviance                 84   40.2780    0.4795
+                                 Pearson Chi-Square              84   42.5756    0.5069
+                                 Scaled Pearson X2               84   42.5756    0.5069
+                                 Log Likelihood                      -46.1390          
+                                 Full Log Likelihood                 -46.1390          
+                                 AIC (smaller is better)             124.2780          
+                                 AICC (smaller is better)            130.8323          
+                                 BIC (smaller is better)             165.9608          
+
+                                                                         Contrast Estimate Results                                                                         
+
+                                                        Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                                    Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+---------------------------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM Indicator at First Birth - DIC              5.4348      1.4768     20.0003           1.6928          0.6648      0.05       0.3899       2.9957        6.48      0.0109
+Exp(SMM Indicator at First Birth - DIC)                                                  5.4348          3.6129      0.05       1.4768      20.0003                        
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     5
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                            Item                       Value
+                                            ------------------  ------------
+                                            Data Set            SSB.ALL_VARS
+                                            Distribution             Poisson
+                                            Link Function                Log
+                                            Dependent Variable           smm
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                Class Level Information    
+
+                                            Class         Levels  Values   
+                                            ----------  --------  ---------
+                                            mrace5c            5  1 2 3 4 5
+                                            delpayer3c         3  1 2 3    
+                                            meduc4c            4  1 2 3 4  
+                                            mage_cat           4  1 2 3 4  
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                                
+
+                                                              Wald 95% Confidence Limits
+   Parameter                    DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+   -----------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+   Intercept                     1   -3.3323          1.2663       -5.8142       -0.8504             6.92      0.0085
+   first_peahf                   1   -0.9332          1.1532       -3.1934        1.3269             0.65      0.4184
+   mrace5c      1                1    1.0289          0.5966       -0.1405        2.1983             2.97      0.0846
+   mrace5c      2                1   -0.1639          0.7711       -1.6753        1.3475             0.05      0.8317
+   mrace5c      3                1    0.0725          0.7206       -1.3398        1.4848             0.01      0.9198
+   mrace5c      4                1   -0.2146          0.7202       -1.6262        1.1970             0.09      0.7657
+   mrace5c      5                0    0.0000          0.0000        0.0000        0.0000                .           .
+   delpayer3c   1                1    0.7994          0.5739       -0.3255        1.9244             1.94      0.1637
+   delpayer3c   2                1    0.7282          0.5412       -0.3325        1.7889             1.81      0.1784
+   delpayer3c   3                0    0.0000          0.0000        0.0000        0.0000                .           .
+   meduc4c      1                1   -0.6371          0.6319       -1.8756        0.6013             1.02      0.3133
+   meduc4c      2                1   -0.1809          0.6087       -1.3739        1.0121             0.09      0.7663
+   meduc4c      3                1    0.1231          0.5482       -0.9515        1.1976             0.05      0.8224
+   meduc4c      4                0    0.0000          0.0000        0.0000        0.0000                .           .
+   mage_cat     1                1    2.2479          1.0483        0.1933        4.3024             4.60      0.0320
+   mage_cat     2                1    0.8618          1.1013       -1.2968        3.0204             0.61      0.4339
+   mage_cat     3                1    0.6805          1.1314       -1.5370        2.8979             0.36      0.5475
+   mage_cat     4                0    0.0000          0.0000        0.0000        0.0000                .           .
+   prehyp                        1    0.5921          0.7578       -0.8931        2.0773             0.61      0.4346
+   predia                        1   -1.1567          1.1266       -3.3648        1.0513             1.05      0.3045
+   Scale                         0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        84   45.2548    0.5387
+                                 Scaled Deviance                 84   45.2548    0.5387
+                                 Pearson Chi-Square              84   46.9131    0.5585
+                                 Scaled Pearson X2               84   46.9131    0.5585
+                                 Log Likelihood                      -48.6274          
+                                 Full Log Likelihood                 -48.6274          
+                                 AIC (smaller is better)             129.2548          
+                                 AICC (smaller is better)            135.8090          
+                                 BIC (smaller is better)             170.9376          
+
+                                                                          Contrast Estimate Results                                                                          
+
+                                                          Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                                      Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+-----------------------------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM Indicator at First Birth - PEAHF              0.3933      0.0410      3.7695          -0.9332          1.1532      0.05      -3.1934       1.3269        0.65      0.4184
+Exp(SMM Indicator at First Birth - PEAHF)                                                  0.3933          0.4535      0.05       0.0410       3.7695                        
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     6
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                            Item                       Value
+                                            ------------------  ------------
+                                            Data Set            SSB.ALL_VARS
+                                            Distribution             Poisson
+                                            Link Function                Log
+                                            Dependent Variable           smm
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                Class Level Information    
+
+                                            Class         Levels  Values   
+                                            ----------  --------  ---------
+                                            mrace5c            5  1 2 3 4 5
+                                            delpayer3c         3  1 2 3    
+                                            meduc4c            4  1 2 3 4  
+                                            mage_cat           4  1 2 3 4  
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                                  
+
+                                                                Wald 95% Confidence Limits
+ Parameter                        DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+ ---------------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+ Intercept                         1   -3.3474          1.2592       -5.8154       -0.8793             7.07      0.0079
+ first_eclampsia                   1    0.3461          0.5898       -0.8100        1.5021             0.34      0.5574
+ mrace5c          1                1    1.0778          0.5961       -0.0906        2.2462             3.27      0.0706
+ mrace5c          2                1   -0.2684          0.7591       -1.7562        1.2193             0.13      0.7236
+ mrace5c          3                1   -0.0281          0.6998       -1.3996        1.3435             0.00      0.9680
+ mrace5c          4                1   -0.1454          0.7190       -1.5547        1.2639             0.04      0.8397
+ mrace5c          5                0    0.0000          0.0000        0.0000        0.0000                .           .
+ delpayer3c       1                1    0.6162          0.5731       -0.5071        1.7395             1.16      0.2823
+ delpayer3c       2                1    0.6180          0.5432       -0.4467        1.6827             1.29      0.2553
+ delpayer3c       3                0    0.0000          0.0000        0.0000        0.0000                .           .
+ meduc4c          1                1   -0.5446          0.6173       -1.7545        0.6654             0.78      0.3777
+ meduc4c          2                1   -0.1211          0.6062       -1.3093        1.0671             0.04      0.8417
+ meduc4c          3                1    0.1503          0.5530       -0.9336        1.2341             0.07      0.7858
+ meduc4c          4                0    0.0000          0.0000        0.0000        0.0000                .           .
+ mage_cat         1                1    2.2508          1.0530        0.1869        4.3148             4.57      0.0326
+ mage_cat         2                1    0.8909          1.1063       -1.2774        3.0592             0.65      0.4207
+ mage_cat         3                1    0.6901          1.1340       -1.5325        2.9128             0.37      0.5428
+ mage_cat         4                0    0.0000          0.0000        0.0000        0.0000                .           .
+ prehyp                            1    0.3732          0.7257       -1.0493        1.7956             0.26      0.6071
+ predia                            1   -1.0614          1.1362       -3.2882        1.1654             0.87      0.3502
+ Scale                             0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        84   45.7298    0.5444
+                                 Scaled Deviance                 84   45.7298    0.5444
+                                 Pearson Chi-Square              84   47.2799    0.5629
+                                 Scaled Pearson X2               84   47.2799    0.5629
+                                 Log Likelihood                      -48.8649          
+                                 Full Log Likelihood                 -48.8649          
+                                 AIC (smaller is better)             129.7298          
+                                 AICC (smaller is better)            136.2840          
+                                 BIC (smaller is better)             171.4125          
+
+                                                                            Contrast Estimate Results                                                                            
+
+                                                              Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                                          Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+---------------------------------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM Indicator at First Birth - eclampsia              1.4135      0.4449      4.4913           0.3461          0.5898      0.05      -0.8100       1.5021        0.34      0.5574
+Exp(SMM Indicator at First Birth - eclampsia)                                                  1.4135          0.8337      0.05       0.4449       4.4913                        
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     7
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                            Item                       Value
+                                            ------------------  ------------
+                                            Data Set            SSB.ALL_VARS
+                                            Distribution             Poisson
+                                            Link Function                Log
+                                            Dependent Variable           smm
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                Class Level Information    
+
+                                            Class         Levels  Values   
+                                            ----------  --------  ---------
+                                            mrace5c            5  1 2 3 4 5
+                                            delpayer3c         3  1 2 3    
+                                            meduc4c            4  1 2 3 4  
+                                            mage_cat           4  1 2 3 4  
+
+                                  Analysis Of Maximum Likelihood Parameter Estimates                                 
+
+                                                              Wald 95% Confidence Limits
+  Parameter                     DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+  ------------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+  Intercept                      1   -3.2115          1.2111       -5.5851       -0.8379             7.03      0.0080
+  first_sickle                   1    1.0177          0.8743       -0.6959        2.7313             1.35      0.2444
+  mrace5c       1                1    0.9123          0.5961       -0.2560        2.0806             2.34      0.1259
+  mrace5c       2                1   -0.3158          0.7553       -1.7962        1.1645             0.17      0.6758
+  mrace5c       3                1   -0.0781          0.6999       -1.4498        1.2937             0.01      0.9112
+  mrace5c       4                1   -0.2301          0.7307       -1.6621        1.2020             0.10      0.7529
+  mrace5c       5                0    0.0000          0.0000        0.0000        0.0000                .           .
+  delpayer3c    1                1    0.7612          0.5634       -0.3431        1.8655             1.83      0.1767
+  delpayer3c    2                1    0.6545          0.5386       -0.4011        1.7101             1.48      0.2243
+  delpayer3c    3                0    0.0000          0.0000        0.0000        0.0000                .           .
+  meduc4c       1                1   -0.5152          0.6111       -1.7130        0.6826             0.71      0.3992
+  meduc4c       2                1   -0.2921          0.6213       -1.5098        0.9255             0.22      0.6382
+  meduc4c       3                1    0.0878          0.5611       -1.0119        1.1876             0.02      0.8756
+  meduc4c       4                0    0.0000          0.0000        0.0000        0.0000                .           .
+  mage_cat      1                1    2.2303          1.0399        0.1922        4.2684             4.60      0.0320
+  mage_cat      2                1    0.7581          1.1046       -1.4070        2.9231             0.47      0.4925
+  mage_cat      3                1    0.5518          1.1375       -1.6775        2.7812             0.24      0.6276
+  mage_cat      4                0    0.0000          0.0000        0.0000        0.0000                .           .
+  prehyp                         1    0.2598          0.7366       -1.1838        1.7035             0.12      0.7243
+  predia                         1   -1.1041          1.1259       -3.3107        1.1026             0.96      0.3268
+  Scale                          0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        84   44.8906    0.5344
+                                 Scaled Deviance                 84   44.8906    0.5344
+                                 Pearson Chi-Square              84   48.5756    0.5783
+                                 Scaled Pearson X2               84   48.5756    0.5783
+                                 Log Likelihood                      -48.4453          
+                                 Full Log Likelihood                 -48.4453          
+                                 AIC (smaller is better)             128.8906          
+                                 AICC (smaller is better)            135.4448          
+                                 BIC (smaller is better)             170.5733          
+
+                                                                          Contrast Estimate Results                                                                           
+
+                                                           Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                                       Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+------------------------------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM Indicator at First Birth - sickle              2.7668      0.4986     15.3526           1.0177          0.8743      0.05      -0.6959       2.7313        1.35      0.2444
+Exp(SMM Indicator at First Birth - sickle)                                                  2.7668          2.4190      0.05       0.4986      15.3526                        

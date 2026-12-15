@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_smm_period_sensitivity",
+  "source_file": "SMM-recurrence_analysis_03.20.sas",
+  "source_blob_sha": "c11f6891f351779e6374746b3dc769168d91cfb8",
+  "source_commit": "1e5ad2c6a7f9e802c049246ded27830c686553b0",
+  "notes": "Section 7: split by 4-year birth period, PROC FREQ and unadjusted PROC GENMOD per period. Synthetic 100-row cohort replaces the restricted data; the author's statements are unchanged."
+}

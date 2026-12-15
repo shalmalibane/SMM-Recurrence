@@ -1,0 +1,379 @@
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               _year    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                1997           6       25.00             6        25.00
+                                1998           6       25.00            12        50.00
+                                1999           6       25.00            18        75.00
+                                2000           6       25.00            24       100.00
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               _year    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                2001           6       23.08             6        23.08
+                                2002           7       26.92            13        50.00
+                                2003           6       23.08            19        73.08
+                                2004           7       26.92            26       100.00
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               _year    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                2005           6       25.00             6        25.00
+                                2006           6       25.00            12        50.00
+                                2007           6       25.00            18        75.00
+                                2008           6       25.00            24       100.00
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               _year    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                2009           7       26.92             7        26.92
+                                2010           6       23.08            13        50.00
+                                2011           7       26.92            20        76.92
+                                2012           6       23.08            26       100.00
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                Table of firstsmm by smm
+
+                                          firstsmm     smm
+
+                                          Frequency|
+                                          Row Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     63 |     17 |     80
+                                                   |  78.75 |  21.25 |
+                                          ---------+--------+--------+
+                                                 1 |     11 |      9 |     20
+                                                   |  55.00 |  45.00 |
+                                          ---------+--------+--------+
+                                          Total          74       26      100
+
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                Table of firstsmm by smm
+
+                                          firstsmm     smm
+
+                                          Frequency|
+                                          Row Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     16 |      3 |     19
+                                                   |  84.21 |  15.79 |
+                                          ---------+--------+--------+
+                                                 1 |      3 |      2 |      5
+                                                   |  60.00 |  40.00 |
+                                          ---------+--------+--------+
+                                          Total          19        5       24
+
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                Table of firstsmm by smm
+
+                                          firstsmm     smm
+
+                                          Frequency|
+                                          Row Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     16 |      5 |     21
+                                                   |  76.19 |  23.81 |
+                                          ---------+--------+--------+
+                                                 1 |      2 |      3 |      5
+                                                   |  40.00 |  60.00 |
+                                          ---------+--------+--------+
+                                          Total          18        8       26
+
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                Table of firstsmm by smm
+
+                                          firstsmm     smm
+
+                                          Frequency|
+                                          Row Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     16 |      3 |     19
+                                                   |  84.21 |  15.79 |
+                                          ---------+--------+--------+
+                                                 1 |      2 |      3 |      5
+                                                   |  40.00 |  60.00 |
+                                          ---------+--------+--------+
+                                          Total          18        6       24
+
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     9
+
+                                                   The FREQ Procedure
+
+                                                Table of firstsmm by smm
+
+                                          firstsmm     smm
+
+                                          Frequency|
+                                          Row Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     15 |      6 |     21
+                                                   |  71.43 |  28.57 |
+                                          ---------+--------+--------+
+                                                 1 |      4 |      1 |      5
+                                                   |  80.00 |  20.00 |
+                                          ---------+--------+--------+
+                                          Total          19        7       26
+
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026    10
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                            Item                       Value
+                                            ------------------  ------------
+                                            Data Set            SSB.ALL_VARS
+                                            Distribution             Poisson
+                                            Link Function                Log
+                                            Dependent Variable           smm
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1   -1.5488          0.2425       -2.0242       -1.0735            40.78      <.0001
+    firstsmm                    1    0.7503          0.4122       -0.0577        1.5583             3.31      0.0687
+    Scale                       0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        98   67.0328    0.6840
+                                 Scaled Deviance                 98   67.0328    0.6840
+                                 Pearson Chi-Square              98   74.0000    0.7551
+                                 Scaled Pearson X2               98   74.0000    0.7551
+                                 Log Likelihood                      -59.5164          
+                                 Full Log Likelihood                 -59.5164          
+                                 AIC (smaller is better)             123.0328          
+                                 AICC (smaller is better)            123.1565          
+                                 BIC (smaller is better)             128.2431          
+
+                                                                 Contrast Estimate Results                                                                 
+
+                                        Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                    Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+-----------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM at First Birth              2.1176      0.9440      4.7506           0.7503          0.4122      0.05      -0.0577       1.5583        3.31      0.0687
+Exp(SMM at First Birth)                                                  2.1176          0.8730      0.05       0.9440       4.7506                        
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026    11
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                           Item                        Value
+                                           ------------------  -------------
+                                           Data Set            WORK.A_97TO00
+                                           Distribution              Poisson
+                                           Link Function                 Log
+                                           Dependent Variable            smm
+
+                                         Number of Observations Read        24
+                                         Number of Observations Used        24
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1   -1.8458          0.5774       -2.9774       -0.7142            10.22      0.0014
+    firstsmm                    1    0.9295          0.9129       -0.8597        2.7187             1.04      0.3086
+    Scale                       0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        22   14.7401    0.6700
+                                 Scaled Deviance                 22   14.7401    0.6700
+                                 Pearson Chi-Square              22   19.0000    0.8636
+                                 Scaled Pearson X2               22   19.0000    0.8636
+                                 Log Likelihood                      -12.3701          
+                                 Full Log Likelihood                 -12.3701          
+                                 AIC (smaller is better)              28.7401          
+                                 AICC (smaller is better)             29.3116          
+                                 BIC (smaller is better)              31.0962          
+
+                                                                 Contrast Estimate Results                                                                 
+
+                                        Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                    Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+-----------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM at First Birth              2.5333      0.4233     15.1611           0.9295          0.9129      0.05      -0.8597       2.7187        1.04      0.3086
+Exp(SMM at First Birth)                                                  2.5333          2.3126      0.05       0.4233      15.1611                        
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026    12
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                           Item                        Value
+                                           ------------------  -------------
+                                           Data Set            WORK.B_01TO04
+                                           Distribution              Poisson
+                                           Link Function                 Log
+                                           Dependent Variable            smm
+
+                                         Number of Observations Read        26
+                                         Number of Observations Used        26
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1   -1.4351          0.4472       -2.3116       -0.5586            10.30      0.0013
+    firstsmm                    1    0.9243          0.7303       -0.5071        2.3556             1.60      0.2057
+    Scale                       0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        24   17.4158    0.7257
+                                 Scaled Deviance                 24   17.4158    0.7257
+                                 Pearson Chi-Square              24   18.0000    0.7500
+                                 Scaled Pearson X2               24   18.0000    0.7500
+                                 Log Likelihood                      -16.7079          
+                                 Full Log Likelihood                 -16.7079          
+                                 AIC (smaller is better)              37.4158          
+                                 AICC (smaller is better)             37.9375          
+                                 BIC (smaller is better)              39.9320          
+
+                                                                 Contrast Estimate Results                                                                 
+
+                                        Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                    Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+-----------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM at First Birth              2.5200      0.6022     10.5446           0.9243          0.7303      0.05      -0.5071       2.3556        1.60      0.2057
+Exp(SMM at First Birth)                                                  2.5200          1.8403      0.05       0.6022      10.5446                        
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026    13
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                           Item                        Value
+                                           ------------------  -------------
+                                           Data Set            WORK.C_05TO08
+                                           Distribution              Poisson
+                                           Link Function                 Log
+                                           Dependent Variable            smm
+
+                                         Number of Observations Read        24
+                                         Number of Observations Used        24
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1   -1.8458          0.5774       -2.9774       -0.7142            10.22      0.0014
+    firstsmm                    1    1.3350          0.8165       -0.2653        2.9353             2.67      0.1020
+    Scale                       0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        22   14.1399    0.6427
+                                 Scaled Deviance                 22   14.1399    0.6427
+                                 Pearson Chi-Square              22   18.0000    0.8182
+                                 Scaled Pearson X2               22   18.0000    0.8182
+                                 Log Likelihood                      -13.0700          
+                                 Full Log Likelihood                 -13.0700          
+                                 AIC (smaller is better)              30.1399          
+                                 AICC (smaller is better)             30.7113          
+                                 BIC (smaller is better)              32.4960          
+
+                                                                 Contrast Estimate Results                                                                 
+
+                                        Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                    Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+-----------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM at First Birth              3.8000      0.7670     18.8272           1.3350          0.8165      0.05      -0.2653       2.9353        2.67      0.1020
+Exp(SMM at First Birth)                                                  3.8000          3.1027      0.05       0.7670      18.8272                        
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026    14
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                           Item                        Value
+                                           ------------------  -------------
+                                           Data Set            WORK.D_09TO12
+                                           Distribution              Poisson
+                                           Link Function                 Log
+                                           Dependent Variable            smm
+
+                                         Number of Observations Read        26
+                                         Number of Observations Used        26
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1   -1.2528          0.4082       -2.0529       -0.4526             9.42      0.0022
+    firstsmm                    1   -0.3567          1.0801       -2.4737        1.7603             0.11      0.7412
+    Scale                       0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        24   18.2520    0.7605
+                                 Scaled Deviance                 24   18.2520    0.7605
+                                 Pearson Chi-Square              24   19.0000    0.7917
+                                 Scaled Pearson X2               24   19.0000    0.7917
+                                 Log Likelihood                      -16.1260          
+                                 Full Log Likelihood                 -16.1260          
+                                 AIC (smaller is better)              36.2520          
+                                 AICC (smaller is better)             36.7738          
+                                 BIC (smaller is better)              38.7682          
+
+                                                                 Contrast Estimate Results                                                                 
+
+                                        Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                    Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+-----------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+SMM at First Birth              0.7000      0.0843      5.8143          -0.3567          1.0801      0.05      -2.4737       1.7603        0.11      0.7412
+Exp(SMM at First Birth)                                                  0.7000          0.7561      0.05       0.0843       5.8143                        

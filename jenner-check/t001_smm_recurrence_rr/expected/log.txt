@@ -1,0 +1,206 @@
+1          libname ssb "." ;
+NOTE: Libref SSB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_b6999418b86f4e3591bde7e06c4301d9
+2          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+3
+4          /* mock cohort standing in for the restricted OSHPD linkage (ssb.second_birth3 / ssb.all_vars) */
+5          data ssb.all_vars;
+6          	do _brthidhst = 1 to 100;
+7          		_year = 1997 + mod(_brthidhst*7, 16);
+8          		firstsmm = (mod(_brthidhst, 5) = 0);
+9          		first_smmnotrans = (firstsmm and mod(_brthidhst, 3) ne 0);
+10         		smmnotrans = (mod(_brthidhst, 4) = 1 or mod(_brthidhst, 9) = 0 or (first_smmnotrans and mod(_brthidhst, 4) = 2));
+11         		first_transfusion = (mod(_brthidhst, 6) = 0);
+12         		first_dic = (mod(_brthidhst, 11) = 0);
+13         		first_peahf = (mod(_brthidhst, 13) = 0);
+14         		first_eclampsia = (mod(_brthidhst, 9) = 0);
+15         		first_sickle = (mod(_brthidhst, 17) = 0);
+16         		smm = (mod(_brthidhst, 7) = 0 or (firstsmm and mod(_brthidhst, 3) = 0) or (first_sickle and mod(_brthidhst, 2) = 0) or (first_dic and mod(_brthidhst, 2) = 1));
+17         		mrace5c = 1 + mod(floor(_brthidhst/3) + _brthidhst, 5);
+18         		delpayer3c = 1 + mod(floor(_brthidhst/2), 3);
+19         		meduc4c = 1 + mod(floor(_brthidhst/5), 4);
+20         		mage_cat = 1 + mod(floor(_brthidhst/7) + _brthidhst, 4);
+21         		prehyp = (mod(_brthidhst, 10) = 1);
+22         		predia = (mod(_brthidhst, 12) = 1);
+23         		output;
+24         	end;
+25         run;
+
+NOTE: The data set SSB.ALL_VARS has 100 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         data ssb.second_birth3;
+28         	set ssb.all_vars;
+29         run;
+
+NOTE: There were 100 observations read from the data set SSB.ALL_VARS.
+NOTE: The data set SSB.SECOND_BIRTH3 has 100 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+30
+31
+32         /*4c. get the frequencies of SMM in second birth (SMM) by smm status in first birth (first_smm) and selected indicators*/
+33         /*SMM*/
+34         proc freq data=ssb.second_birth3;
+35         table firstsmm*smm/ nocol nopercent;
+36         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         /*SMM no transfusion*/
+39         proc freq data=ssb.second_birth3;
+40         table first_smmnotrans*smmnotrans/ nocol nopercent;
+41         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         /*Blood transfusions*/
+44         proc freq data=ssb.second_birth3;
+45         table first_transfusion*smm/ nocol nopercent;
+46         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         /*DIC*/
+49         proc freq data=ssb.second_birth3;
+50         table first_DIC*smm/ nocol nopercent;
+51         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         /*peahf*/
+54         proc freq data=ssb.second_birth3;
+55         table first_peahf*smm/ nocol nopercent;
+56         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         /*eclampsia*/
+59         proc freq data=ssb.second_birth3;
+60         table first_eclampsia*smm/ nocol nopercent;
+61         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         /*Sickle cell*/
+64         proc freq data=ssb.second_birth3;
+65         table first_sickle*smm/ nocol nopercent;
+66         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67
+68         /*4d. get the relative risk of smm at second birth by smm status in first birth, and indicators*/
+69         /*SMM*/
+70         proc genmod data = ssb.second_birth3 desc;
+71         	model smm = firstsmm/dist=poisson link=log;
+72             estimate 'SMM at First Birth' firstsmm 1 -1/exp;
+73         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75         /*SMM no trans*/
+76         proc genmod data = ssb.second_birth3 desc;
+77               model smmnotrans = first_smmnotrans/dist=poisson link=log;
+78               estimate 'SMM at First Birth, no transfusion' first_smmnotrans 1 -1/exp;
+79         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81         /*Transfusion*/
+82         proc genmod data = ssb.second_birth3 desc;
+83               model smm = first_transfusion /dist=poisson link=log;
+84               estimate 'SMM Indicator at First Birth - transfusion' first_transfusion 1 -1/exp;
+85         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86
+87         /*DIC*/
+88         proc genmod data = ssb.second_birth3 desc;
+89               model smm = first_DIC /dist=poisson link=log;
+90               estimate 'SMM Indicator at First Birth - DIC' first_DIC 1 -1/exp;
+91         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         /*peahf*/
+94         proc genmod data = ssb.second_birth3 desc;
+95               model smm = first_peahf /dist=poisson link=log;
+96               estimate 'SMM Indicator at First Birth - peahf' first_peahf 1 -1/exp;
+97         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98
+99         /*eclampsia*/
+100        proc genmod data = ssb.second_birth3 desc;
+101              model smm = first_eclampsia /dist=poisson link=log;
+102              estimate 'SMM Indicator at First Birth - eclampsia' first_eclampsia 1 -1/exp;
+103        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104
+105        /*Sickle cell*/
+106        proc genmod data = ssb.second_birth3 desc;
+107              model smm = first_Sickle /dist=poisson link=log;
+108              estimate 'SMM Indicator at First Birth - Sickle' first_Sickle 1 -1/exp;
+109        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110

@@ -1,0 +1,407 @@
+1          libname ssb "." ;
+NOTE: Libref SSB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_cc6489ec8ad34f2fbfffdbc43910be23
+2          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+3
+4          /* mock birth records standing in for the restricted OSHPD birth files (set a1997-a2012 combined into "all") */
+5          data all;
+6          	do _brthidhst = 1 to 25;
+7          		do k = 0 to 2;
+8          			_brthid = _brthidhst*10 + k;
+9          			bthdate = 14000 + _brthidhst*5 + k*600;
+10         			ceb = 1 + k + (mod(_brthidhst, 7) = 0);
+11         			parity = ceb;
+12         			bthorder = k + 1;
+13         			if mod(_brthid, 11) = 0 then do; estgest = .; gest = 39*7; end;
+14         			else do; estgest = 36 + mod(_brthid, 8); gest = .; end;
+15         			if mod(_brthid, 23) = 0 then estgest = 18;
+16         			fdeath = (mod(_brthid, 29) ne 0);
+17         			if mod(_brthid, 31) = 0 then fdeath = .;
+18         			if mod(_brthid, 37) = 0 then _twinB = 'Y'; else _twinB = 'N';
+19         			_twinM = 'N'; _twinI = 'N';
+20         			if mod(_brthid, 13) = 0 then _linkedb = 'N'; else if mod(_brthid, 2) = 0 then _linkedb = 'Y'; else _linkedb = 'M';
+21         			output;
+22         		end;
+23         	end;
+24         	drop k;
+25         run;
+
+NOTE: The data set WORK.ALL has 75 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27
+28         proc freq data=all; table parity bthorder ceb; run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         /*1c. fix the parity variable*/
+31
+32         proc sort data = all; by _brthidhst bthdate ceb; run;
+NOTE: There were 75 observations read from the data set WORK.ALL.
+NOTE: The data set WORK.ALL has 75 observations and 13 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+33
+34         data first_birth (keep = _brthidhst first_par);
+35               set all;
+36               by _brthidhst bthdate;
+37               if first._brthidhst;
+38               first_par = ceb;
+39         run;
+
+NOTE: There were 75 observations read from the data set WORK.ALL.
+NOTE: The data set WORK.FIRST_BIRTH has 25 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+40
+41         proc freq data=first_birth; table first_par; run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         data all_count (keep = _brthidhst _brthid count ceb);
+44               set all;
+45               by _brthidhst bthdate;
+46               count + 1;
+47               if first._brthidhst then count = 1;
+48         run;
+
+NOTE: There were 75 observations read from the data set WORK.ALL.
+NOTE: The data set WORK.ALL_COUNT has 75 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+49
+50         proc sort data = all_count; by _brthidhst; run;
+NOTE: There were 75 observations read from the data set WORK.ALL_COUNT.
+NOTE: The data set WORK.ALL_COUNT has 75 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         proc sort data = first_birth; by _brthidhst; run;
+NOTE: There were 25 observations read from the data set WORK.FIRST_BIRTH.
+NOTE: The data set WORK.FIRST_BIRTH has 25 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         data new_par;
+54               merge all_count first_birth;
+55               by _brthidhst;
+56         run;
+
+NOTE: There were 75 observations read from the data set WORK.ALL_COUNT.
+NOTE: There were 25 observations read from the data set WORK.FIRST_BIRTH.
+NOTE: The data set WORK.NEW_PAR has 75 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+57
+58         data new_par (keep = _brthid new_parity match);
+59               set new_par;
+60               new_parity = first_par - 1 + count;
+61               if new_parity = ceb then match = 1; else match = 0;
+62         run;
+
+NOTE: There were 75 observations read from the data set WORK.NEW_PAR.
+NOTE: The data set WORK.NEW_PAR has 75 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+63
+64         proc freq data=new_par; table match; run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66         proc sort data = all; by _brthid; run;
+NOTE: There were 75 observations read from the data set WORK.ALL.
+NOTE: The data set WORK.ALL has 75 observations and 13 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67         proc sort data = new_par; by _brthid; run;
+NOTE: There were 75 observations read from the data set WORK.NEW_PAR.
+NOTE: The data set WORK.NEW_PAR has 75 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         data all2;
+70               merge all new_par;
+71               by _brthid;
+72         run;
+
+NOTE: There were 75 observations read from the data set WORK.ALL.
+NOTE: There were 75 observations read from the data set WORK.NEW_PAR.
+NOTE: The data set WORK.ALL2 has 75 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+73         /*1d. Look at linkage status, only keep records that have linkage betweem vital records and maternal discharge records*/
+74         proc freq data=all2;
+75         table _linkedb;
+76         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77
+78         /*New dataset with Y (all) and M (vital+mother) statis linkage*/
+79         data all3 drop;
+80          set all2;
+81          if _linkedb in ('Y', 'M') then output all3;
+82          else output drop;
+83         run;
+
+NOTE: There were 75 observations read from the data set WORK.ALL2.
+NOTE: The data set WORK.ALL3 has 70 observations and 15 variables.
+NOTE: The data set WORK.DROP has 5 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+84
+85         /*1e. only keep births with gestational age 20-45 weeks*/
+86         data all4;
+87         set all3;
+88         	if estgest^=. then gestation= estgest*1;
+89         	else gestation=gest/7;
+90         /*Switch a number to numerical by multipling by 1*/
+91         drop estgest gest;
+92         run;
+
+NOTE: There were 70 observations read from the data set WORK.ALL3.
+NOTE: The data set WORK.ALL4 has 70 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+93
+94         proc univariate data=all4;
+95         	var gestation;
+96         	histogram gestation;
+97         run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.09 seconds
+      
+
+98
+99         data all5 lt_20 gt_45 miss;
+100         set all4;
+101         if 20 <= gestation <=45 then output all5;
+102         else if 0 <= gestation <20 then output lt_20;
+103         else if gestation > 45 then output gt_45;
+104         else output miss;
+105        run;
+
+NOTE: There were 70 observations read from the data set WORK.ALL4.
+NOTE: The data set WORK.ALL5 has 67 observations and 14 variables.
+NOTE: The data set WORK.LT_20 has 3 observations and 14 variables.
+NOTE: The data set WORK.GT_45 has 0 observations and 14 variables.
+NOTE: The data set WORK.MISS has 0 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+106
+107        /*1f. only keep live and stillbirth (drop missing)*/
+108
+109        data all6 drop;
+110        set all5;
+111         if fdeath=. then output drop;
+112         else output all6;
+113         run;
+
+NOTE: There were 67 observations read from the data set WORK.ALL5.
+NOTE: The data set WORK.ALL6 has 65 observations and 14 variables.
+NOTE: The data set WORK.DROP has 2 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+114
+115        /*1g. define multiple births and include keep only singleton*/
+116
+117        data all7;
+118        set all6;
+119        if  _twinB='Y' or _twinM='Y' or _twinI='Y' then twin=1;
+120        else twin=0;
+121        run;
+
+NOTE: There were 65 observations read from the data set WORK.ALL6.
+NOTE: The data set WORK.ALL7 has 65 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+122
+123        proc freq data=all7; table twin; run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124
+125        data all8 drop;
+126        set all7;
+127        if twin=1 then output drop;
+128        else output all8;
+129        run;
+
+NOTE: There were 65 observations read from the data set WORK.ALL7.
+NOTE: The data set WORK.ALL8 has 63 observations and 15 variables.
+NOTE: The data set WORK.DROP has 2 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+130
+131        /*1h. identify the first and second births or stillbirths, only keep moms who have both left in the cohort*/
+132        data first second;
+133        set all8;
+134        if new_parity=1 then output first;
+135        if new_parity=2 then output second;
+136        run;
+
+NOTE: There were 63 observations read from the data set WORK.ALL8.
+NOTE: The data set WORK.FIRST has 20 observations and 15 variables.
+NOTE: The data set WORK.SECOND has 20 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+137
+138        proc sort data=first out=mom1 (keep=_brthidhst)nodupkey ; by _brthidhst; run;
+NOTE: There were 20 observations read from the data set WORK.FIRST.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.MOM1 has 20 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139        proc sort data=second out=mom2 (keep=_brthidhst)nodupkey ; by _brthidhst; run;
+NOTE: There were 20 observations read from the data set WORK.SECOND.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.MOM2 has 20 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+140
+141        data mom12;
+142        	merge mom1 (in=a) mom2 (in=b);
+143        	by _brthidhst;
+144        	if a and b;
+145        run;
+
+NOTE: There were 20 observations read from the data set WORK.MOM1.
+NOTE: There were 20 observations read from the data set WORK.MOM2.
+NOTE: The data set WORK.MOM12 has 15 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+146
+147        proc sort data=mom12; by _brthidhst; run;
+NOTE: There were 15 observations read from the data set WORK.MOM12.
+NOTE: The data set WORK.MOM12 has 15 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148        proc sort data=first; by _brthidhst; run;
+NOTE: There were 20 observations read from the data set WORK.FIRST.
+NOTE: The data set WORK.FIRST has 20 observations and 15 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+149        proc sort data=second; by _brthidhst; run;
+NOTE: There were 20 observations read from the data set WORK.SECOND.
+NOTE: The data set WORK.SECOND has 20 observations and 15 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+150
+151        data first12;
+152        	merge mom12 (in=a) first;
+153        	by _brthidhst;
+154        	if a;
+155        run;
+
+NOTE: There were 15 observations read from the data set WORK.MOM12.
+NOTE: There were 20 observations read from the data set WORK.FIRST.
+NOTE: The data set WORK.FIRST12 has 15 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+156
+157        data second12;
+158        	merge mom12 (in=a) second;
+159        	by _brthidhst;
+160        	if a;
+161        run;
+
+NOTE: There were 15 observations read from the data set WORK.MOM12.
+NOTE: There were 20 observations read from the data set WORK.SECOND.
+NOTE: The data set WORK.SECOND12 has 15 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+162

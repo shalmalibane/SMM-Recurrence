@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_smm_cohort_cleaning",
+  "source_file": "SMM-recurrence_analysis_03.20.sas",
+  "source_blob_sha": "c11f6891f351779e6374746b3dc769168d91cfb8",
+  "source_commit": "1e5ad2c6a7f9e802c049246ded27830c686553b0",
+  "notes": "Sections 1c-1h: repair parity from birth order, linkage/gestation/stillbirth/twin filters, first and second birth identification. Synthetic birth records replace the restricted OSHPD files (the macro that reads them by year is not part of this bundle); the author's data steps are unchanged."
+}
