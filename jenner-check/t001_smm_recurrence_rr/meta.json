@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_smm_recurrence_rr",
+  "source_file": "SMM-recurrence_analysis_03.20.sas",
+  "source_blob_sha": "c11f6891f351779e6374746b3dc769168d91cfb8",
+  "source_commit": "1e5ad2c6a7f9e802c049246ded27830c686553b0",
+  "notes": "Sections 4c-4d: SMM at second birth by SMM at first birth and selected indicators (PROC FREQ + Poisson/log-link PROC GENMOD with ESTIMATE ... /exp). The restricted OSHPD linkage is replaced by a 100-row synthetic cohort with the same variable names; the author's statements are unchanged."
+}

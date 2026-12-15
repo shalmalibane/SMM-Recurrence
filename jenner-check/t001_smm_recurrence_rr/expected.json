@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T06:18:08.336377Z",
+  "_captured_run_id": "r_b6999418b86f4e3591bde7e06c4301d9",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set SSB.ALL_VARS has 100 observations and 17 variables.",
+    "NOTE: The data set SSB.SECOND_BIRTH3 has 100 observations and 17 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

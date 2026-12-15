@@ -1,0 +1,141 @@
+1          libname ssb "." ;
+NOTE: Libref SSB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c0ad2cabd3f74d12a0022d26b0fb6f35
+2          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+3
+4          /* mock cohort standing in for the restricted OSHPD linkage (ssb.second_birth3 / ssb.all_vars) */
+5          data ssb.all_vars;
+6          	do _brthidhst = 1 to 100;
+7          		_year = 1997 + mod(_brthidhst*7, 16);
+8          		firstsmm = (mod(_brthidhst, 5) = 0);
+9          		first_smmnotrans = (firstsmm and mod(_brthidhst, 3) ne 0);
+10         		smmnotrans = (mod(_brthidhst, 4) = 1 or mod(_brthidhst, 9) = 0 or (first_smmnotrans and mod(_brthidhst, 4) = 2));
+11         		first_transfusion = (mod(_brthidhst, 6) = 0);
+12         		first_dic = (mod(_brthidhst, 11) = 0);
+13         		first_peahf = (mod(_brthidhst, 13) = 0);
+14         		first_eclampsia = (mod(_brthidhst, 9) = 0);
+15         		first_sickle = (mod(_brthidhst, 17) = 0);
+16         		smm = (mod(_brthidhst, 7) = 0 or (firstsmm and mod(_brthidhst, 3) = 0) or (first_sickle and mod(_brthidhst, 2) = 0) or (first_dic and mod(_brthidhst, 2) = 1));
+17         		mrace5c = 1 + mod(floor(_brthidhst/3) + _brthidhst, 5);
+18         		delpayer3c = 1 + mod(floor(_brthidhst/2), 3);
+19         		meduc4c = 1 + mod(floor(_brthidhst/5), 4);
+20         		mage_cat = 1 + mod(floor(_brthidhst/7) + _brthidhst, 4);
+21         		prehyp = (mod(_brthidhst, 10) = 1);
+22         		predia = (mod(_brthidhst, 12) = 1);
+23         		output;
+24         	end;
+25         run;
+
+NOTE: The data set SSB.ALL_VARS has 100 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         data ssb.second_birth3;
+28         	set ssb.all_vars;
+29         run;
+
+NOTE: There were 100 observations read from the data set SSB.ALL_VARS.
+NOTE: The data set SSB.SECOND_BIRTH3 has 100 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+30
+31
+32         /*6a. get adjusted relative risks for SMM and indicators (age, race, payer type and education level, pregestational diabetes + hypertension)*/
+33         /*SMM*/
+34         proc genmod data = ssb.all_vars desc;
+35         	  class mrace5c delpayer3c meduc4c mage_cat;
+36               model smm = firstsmm mrace5c delpayer3c meduc4c mage_cat prehyp predia / link=log dist=poisson;
+37               estimate 'SMM at First Birth' firstsmm 1 -1/exp;
+38         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39         /*SMM no trans*/
+40         proc genmod data = ssb.all_vars desc;
+41               class mrace5c delpayer3c meduc4c mage_cat;
+42               model smmnotrans = first_smmnotrans mrace5c delpayer3c meduc4c mage_cat prehyp predia / link=log dist=poisson;
+43               estimate 'SMM at First Birth - no transfusion' first_smmnotrans 1 -1/exp;
+44         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45
+46         /*Transfusion*/
+47         proc genmod data = ssb.all_vars desc;
+48               class mrace5c delpayer3c meduc4c mage_cat;
+49               model smm = first_transfusion mrace5c delpayer3c meduc4c mage_cat prehyp predia / link=log dist=poisson;
+50               estimate 'SMM Indicator at First Birth - transfusion' first_transfusion 1 -1/exp;
+51         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         /*DIC*/
+54         proc genmod data = ssb.all_vars desc;
+55               class mrace5c delpayer3c meduc4c mage_cat;
+56               model smm = first_dic mrace5c delpayer3c meduc4c mage_cat prehyp predia / link=log dist=poisson;
+57               estimate 'SMM Indicator at First Birth - DIC' first_dic 1 -1/exp;
+58         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         /*peahf*/
+61         proc genmod data = ssb.all_vars desc;
+62               class mrace5c delpayer3c meduc4c mage_cat;
+63               model smm = first_peahf mrace5c delpayer3c meduc4c mage_cat prehyp predia / link=log dist=poisson;
+64               estimate 'SMM Indicator at First Birth - PEAHF' first_peahf 1 -1/exp;
+65         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67         /*eclampsia*/
+68         proc genmod data = ssb.all_vars desc;
+69               class mrace5c delpayer3c meduc4c mage_cat;
+70               model smm = first_eclampsia mrace5c delpayer3c meduc4c mage_cat prehyp predia / link=log dist=poisson;
+71               estimate 'SMM Indicator at First Birth - eclampsia' first_eclampsia 1 -1/exp;
+72         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74         /*Sickle cell*/
+75         proc genmod data = ssb.all_vars desc;
+76               class mrace5c delpayer3c meduc4c mage_cat;
+77               model smm = first_sickle mrace5c delpayer3c meduc4c mage_cat prehyp predia / link=log dist=poisson;
+78               estimate 'SMM Indicator at First Birth - sickle' first_sickle 1 -1/exp;
+79         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80

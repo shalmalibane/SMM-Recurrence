@@ -1,0 +1,125 @@
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              parity    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                   1          22       29.33            22        29.33
+                                   2          25       33.33            47        62.67
+                                   3          25       33.33            72        96.00
+                                   4           3        4.00            75       100.00
+
+                                                                  Cumulative    Cumulative
+                             bthorder    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    1          25       33.33            25        33.33
+                                    2          25       33.33            50        66.67
+                                    3          25       33.33            75       100.00
+
+                                                                Cumulative    Cumulative
+                                ceb    Frequency     Percent     Frequency      Percent
+                                --------------------------------------------------------
+                                  1          22       29.33            22        29.33
+                                  2          25       33.33            47        62.67
+                                  3          25       33.33            72        96.00
+                                  4           3        4.00            75       100.00
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             first_par    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     1          22       88.00            22        88.00
+                                     2           3       12.00            25       100.00
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               match    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                   1          75      100.00            75       100.00
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             _linkedb    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             M                 23       30.67            23        30.67
+                             N                  5        6.67            28        37.33
+                             Y                 47       62.67            75       100.00
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  gestation
+
+                                                        Moments
+
+                            N                          70    Sum Weights                 70
+                            Mean               38.2142857    Sum Observations          2675
+                            Std Deviation      4.80908819    Variance            23.1273292
+                            Skewness           -3.1883999    Kurtosis            11.8172902
+                            Uncorrected SS         103819    Corrected SS        1595.78571
+                            Coeff Variation    12.5845298    Std Error Mean      0.57479598
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     38.21429     Std Deviation            4.80909
+                                 Median   39.00000     Variance                23.12733
+                                 Mode     39.00000     Range                   25.00000
+                                                       Interquartile Range      4.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  66.48322    Pr > |t|    <.0001
+                                    Sign           M        35    Pr >= |M|   <.0001
+                                    Signed Rank    S    1242.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max            43
+                                                 99%                 43
+                                                 95%                 43
+                                                 90%                 42
+                                                 75% Q3              41
+                                                 50% Median          39
+                                                 25% Q1              37
+                                                 10%                 36
+                                                 5%                  36
+                                                 1%                  18
+                                                 0% Min              18
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             18       62           43        8
+                                             18       44           43       19
+                                             18       25           43       30
+                                             36       65           43       41
+                                             36       64           43       52
+
+                                                   The Jenner System              06:17 Tuesday, December 15, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               twin    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                                  0          63       96.92            63        96.92
+                                  1           2        3.08            65       100.00
